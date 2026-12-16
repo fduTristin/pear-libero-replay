@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PEAR · LIBERO 轨迹回放</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="viewer.css">
-<script defer src="viewer.js"></script>
+<link rel="stylesheet" href="viewer.css?v=stream1">
+<script defer src="viewer.js?v=stream1"></script>
 </head>
 <body>
 <header>
@@ -55,13 +55,22 @@
         </div>
       </section>
       <div class="facts" id="facts"></div>
-      <p class="hint" data-icon="info">20 Hz 动作回放，已跳过推理等待。时间轴上的刻度对应每轮动作。</p>
+      <p id="fastHint" class="hint" data-icon="info">20 Hz 动作回放，已跳过推理等待。时间轴上的刻度对应每轮动作。</p>
+      <p id="liveHint" class="hint" hidden data-icon="info">按采集时间同步回放。模型生成时相机保持上一帧，执行动作时画面更新。</p>
     </div>
     <section class="record">
-      <div id="tabs" class="row"><button id="actions" class="on" data-icon="list">动作序列</button><button id="output" data-icon="text">模型输出</button></div>
+      <div id="tabs" class="row"><button id="actions" class="on" data-icon="list">动作序列</button><button id="output" data-icon="text">模型输出</button><button id="live" data-icon="wave">实时输出</button></div>
       <div class="row sub"><b id="roundInfo"></b><div class="grow"></div><button id="earlier" data-icon="left" aria-label="上一轮" title="上一轮"></button><button id="later" data-icon="right" aria-label="下一轮" title="下一轮"></button></div>
       <div id="sequence"></div>
       <div id="response" hidden></div>
+      <section id="stream" hidden>
+        <div class="row status"><strong id="phase"></strong><small id="progress"></small></div>
+        <div id="transcript" tabindex="0" aria-label="流式输出记录"><p id="waiting"></p><pre id="partial"></pre></div>
+        <div class="row liveTools">
+          <button id="toText">跳到输出</button><button id="toAction">跳到动作</button>
+          <button id="follow" aria-pressed="true">自动跟随</button>
+        </div>
+      </section>
     </section>
   </div>
 </main>

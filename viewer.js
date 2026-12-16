@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const video=$('video');
 const icons={
+ wave:'M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4',
  menu:'M3 6h18M3 12h18M3 18h18',close:'M6 6l12 12M6 18L18 6',chart:'M4 20V9h3v11zM11 20V4h3v16zM18 20v-7h3v7z',
  check:'M5 12l4 4L19 6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',
  share:'M9 14l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2',
@@ -80,11 +81,13 @@ function skip(offset){
 $('next').onclick=()=>skip(1);$('prev').onclick=()=>skip(-1);
 $('trials').onclick=e=>{if(e.target.dataset.id)choose(e.target.dataset.id)};
 function route(){
- const [id,n]=location.hash.slice(1).split('/');
- choose(id,Number(n)||0);
+ const [id,n,mode,at]=location.hash.slice(1).split('/');
+ choose(id,Number(n)||0,mode==='live'?'live':'actions',Number(at));
 }
 window.addEventListener('hashchange',route);
-async function choose(id,n=0){
+async function choose(id,n=0,mode=tab,at){
+ stopLive();liveRequest++;timing=null;liveTime=0;
+ setTab(mode);
  const g=++generation;
  const selected=runs.find(x=>x.id===id)||runs[0];
  const same=run&&key(run)===key(selected);
@@ -110,16 +113,17 @@ async function choose(id,n=0){
   };
   const [bundle,clip]=await Promise.all([get(key(run)+'.json','json'),get(run.id+'.webm','blob')]);
   if(g!==generation)return;
-  movie=URL.createObjectURL(clip);video.src=movie;video.playbackRate=+$('speed').value;
+  movie=URL.createObjectURL(clip);video.src=movie;video.playbackRate=+fastSpeed;
   turns=bundle[run.id];
-  const length=(turns.at(-1).last+1)/20;
-  $('scrub').max=length;
-  $('marks').innerHTML=turns.slice(1).map(t=>`<i style="left:${100*t.frame/20/length}%"></i>`).join('');
+  setTimeline(false);
   $('sequence').innerHTML=turns.map((t,i)=>{
    const [verb,detail]=describe(t);
    return `<button data-n="${i}"><span class="index">${pad(i+1)}</span><span><strong>${verb}</strong><small>${detail}</small></span><time>${(t.frame/20).toFixed(2)} s</time></button>`;
   }).join('');
-  if(n&&turns[n])video.addEventListener('loadedmetadata',()=>{if(g===generation)seekTurn(n)},{once:true});else sync();
+  if(isLive()){
+   setRound(turns[n]?n:0);
+   await enterLive(current,false,at);
+  }else if(n&&turns[n])video.addEventListener('loadedmetadata',()=>{if(g===generation)seekTurn(n)},{once:true});else sync();
  }catch(e){if(e.name!=='AbortError')error('载入轨迹失败，请刷新页面重试。')}
 }
 function describe(t){
@@ -137,13 +141,153 @@ function describe(t){
  if(!details.length)details.push('夹爪宽度 '+t.state.gripper.width+' → '+t.after.gripper.width+' cm');
  return [verb.join(' · ')||'保持姿态',details.join(' / ')];
 }
+// The live clock follows capture time. The video remains paused and serves as
+// an indexed frame store, including during long waits between model calls.
+let timing=null,liveTime=0,livePlaying=false,liveTick=0,liveFrame=-1,liveRAF=0;
+let fastSpeed='1',streamSpeed='1',liveRequest=0,shownCount=-1,shownRound=-1;
+const isLive=()=>tab==='live';
+function upperBound(stamps,seconds){
+ let lo=0,hi=stamps.length;
+ while(lo<hi){
+  const m=(lo+hi)>>>1;
+  if(stamps[m]<=seconds)lo=m+1;else hi=m;
+ }
+ return lo;
+}
+function setTimeline(live){
+ const length=live?run.duration:(turns.at(-1).last+1)/20;
+ $('scrub').max=length;
+ $('marks').innerHTML=turns.slice(1).map(t=>{
+  const stamp=live?timing.frames[t.frame]:t.frame/20;
+  return '<i style="left:'+100*stamp/length+'%"></i>';
+ }).join('');
+}
+function controls(){
+ $('center').hidden=livePlaying||(liveTime>0&&liveTime<run.duration);
+ $('play').innerHTML=svg(livePlaying?'pause':'play');
+}
+function stopLive(){
+ cancelAnimationFrame(liveRAF);
+ livePlaying=false;
+ if(isLive()&&run)controls();
+}
+function liveAdvance(now){
+ if(!livePlaying)return;
+ const target=liveTime+Math.max(0,now-liveTick)/1000*Number($('speed').value);
+ liveTick=now;
+ if(target>=run.duration&&!video.loop){
+  renderLive(run.duration);
+  stopLive();
+  return;
+ }
+ renderLive(target%run.duration);
+ liveRAF=requestAnimationFrame(liveAdvance);
+}
+function startLive(){
+ if(!timing||livePlaying||!isLive())return;
+ if(liveTime>=run.duration)renderLive(0);
+ livePlaying=true;liveTick=performance.now();controls();
+ liveRAF=requestAnimationFrame(liveAdvance);
+}
+function seekLive(value){
+ if(!timing||!isLive())return;
+ liveTick=performance.now();
+ renderLive(Math.min(run.duration,Math.max(0,value)));
+ controls();
+}
+function renderLive(value){
+ liveTime=value;
+ const frame=Math.max(0,upperBound(timing.frames,value)-1);
+ if(frame!==liveFrame){
+  liveFrame=frame;
+  // Seek inside the requested frame to avoid rounding at 50 ms boundaries.
+  video.currentTime=(frame+.1)/20;
+ }
+ $('scrub').value=value;
+ $('scrub').style.setProperty('--p',value/run.duration*100+'%');
+ $('clock').textContent=time(value)+' / '+time(run.duration);
+ const idx=turns.findLastIndex(t=>t.frame<=frame);
+ if(idx!==current)setRound(idx);
+ const t=turns[idx],c=timing.clocks[idx],count=upperBound(c.at,value);
+ const complete=value>=t.generated;
+ const phase=value>=run.duration?'回放结束':value>=t.execute?'执行动作':complete?'生成完成':count?'生成中':'等待输出';
+ $('phase').textContent=phase;
+ $('progress').textContent=count?c.tokens[count].toLocaleString('en-US')+' / '+t.tokens.toLocaleString('en-US')+' tokens':'还需 '+(c.at[0]-value).toFixed(1)+' s';
+ $('toText').textContent=count?'重看输出':'跳到输出';
+ $('toAction').textContent=value>=t.execute?'重看动作':'跳到动作';
+ const changed=shownRound!==idx;
+ const marker=complete?-2:count;
+ if(!changed&&shownCount===marker)return;
+ shownRound=idx;shownCount=marker;
+ $('waiting').hidden=!!count;
+ $('waiting').textContent='等待模型返回首段文字，可点击下方“跳到输出”。';
+ $('partial').classList.toggle('writing',!!count&&!complete);
+ $('partial').textContent=complete?t.text:t.text.slice(0,c.ends[count]);
+ const panel=$('transcript');
+ if($('follow').getAttribute('aria-pressed')==='true')panel.scrollTop=panel.scrollHeight;
+ else if(changed)panel.scrollTop=0;
+}
+async function enterLive(index,play,at){
+ const seq=++liveRequest;
+ video.pause();stopLive();
+ $('phase').textContent='加载中';$('progress').textContent='';
+ $('waiting').hidden=false;$('waiting').textContent='正在读取时间戳…';
+ $('partial').textContent='';$('partial').classList.remove('writing');
+ liveFrame=shownRound=shownCount=-1;
+ try{
+  if(!timing){
+   const res=await fetch('media/'+run.id+'.timing.json',{signal:request.signal});
+   if(!res.ok)throw Error();
+   const data=await res.json();
+   if(seq!==liveRequest||!isLive())return;
+   timing=data;
+  }
+  if(!video.readyState)await new Promise(resolve=>video.addEventListener('loadedmetadata',resolve,{once:true}));
+  if(seq!==liveRequest||!isLive())return;
+  setTimeline(true);
+  seekLive(Number.isFinite(at)?at:timing.frames[turns[index].frame]);
+  if(play)startLive();
+ }catch(e){
+  if(e.name!=='AbortError'&&seq===liveRequest){
+   $('phase').textContent='读取失败';
+   $('waiting').textContent='点击“实时输出”重试，或切回快速回放。';
+  }
+ }
+}
+function liveLayout(live){
+ $('player').classList.toggle('real',live);
+ $('liveHint').hidden=!live;$('fastHint').hidden=live;
+ const speed=$('speed');
+ if(live&&!speed.querySelector('[data-extra]')){
+  for(const v of [8,16,32]){
+   const option=new Option(v+'×',String(v));option.dataset.extra='true';speed.add(option);
+  }
+ }
+ if(!live)speed.querySelectorAll('[data-extra]').forEach(x=>x.remove());
+ speed.value=live?streamSpeed:fastSpeed;
+}
+$('follow').onclick=()=>{
+ const on=$('follow').getAttribute('aria-pressed')!=='true';
+ $('follow').setAttribute('aria-pressed',String(on));
+ if(on)$('transcript').scrollTop=$('transcript').scrollHeight;
+};
+$('transcript').onscroll=()=>{
+ const p=$('transcript');
+ if(p.scrollTop+p.clientHeight<p.scrollHeight-28&&$('follow').getAttribute('aria-pressed')==='true')
+  $('follow').setAttribute('aria-pressed','false');
+};
+$('toText').onclick=()=>{if(timing)seekLive(timing.clocks[current].at[0])};
+$('toAction').onclick=()=>{if(timing)seekLive(turns[current].execute)};
+
 function sync(){
- if(!turns.length)return;
+ if(!turns.length||isLive())return;
  const v=video.currentTime,max=Number($('scrub').max);
  $('scrub').value=v;$('scrub').style.setProperty('--p',(v/max*100)+'%');
  $('clock').textContent=v.toFixed(1)+' / '+max.toFixed(1)+' s';
  const idx=turns.findLastIndex(t=>t.frame<=v*20+.001);
- if(idx<0||idx===current)return;
+ if(idx>=0&&idx!==current)setRound(idx);
+}
+function setRound(idx){
  current=idx;
  $('roundInfo').textContent='第 '+(current+1)+' / '+turns.length+' 轮';
  $('earlier').disabled=$('back').disabled=current===0;
@@ -152,7 +296,7 @@ function sync(){
  $('sequence').querySelector('.on')?.classList.remove('on');
  node.classList.add('on');
  if(tab==='actions')reveal($('sequence'),node);
- else showText();
+ else if(tab==='output')showText();
 }
 function showText(){
  if(!turns[current]||lastKey===run.id+':'+current)return;
@@ -163,22 +307,50 @@ function showText(){
  $('thought').textContent=t.text;
  $('response').scrollTop=0;
 }
-function switchTab(which){
+function setTab(which){
  tab=which;
- for(const id of ['actions','output'])$(id).classList.toggle('on',id===tab);
+ for(const id of ['actions','output','live']){
+  $(id).classList.toggle('on',id===tab);
+  $(id).setAttribute('aria-pressed',String(id===tab));
+ }
  $('sequence').hidden=tab!=='actions';$('response').hidden=tab!=='output';
+ $('stream').hidden=!isLive();liveLayout(isLive());
+}
+function switchTab(which){
+ if(!turns.length)return;
+ const wasLive=isLive(),idx=Math.max(0,current);
+ if(wasLive&&which==='live'&&timing)return;
+ stopLive();liveRequest++;
+ setTab(which);
+ if(isLive()){enterLive(idx,true);return}
+ if(wasLive){
+  setTimeline(false);
+  video.playbackRate=+fastSpeed;
+  seekTurn(idx);paused();
+ }
  if(tab==='output')showText();else reveal($('sequence'),$('sequence').children[current]);
 }
-$('actions').onclick=()=>switchTab('actions');$('output').onclick=()=>switchTab('output');
+for(const id of ['actions','output','live'])$(id).onclick=()=>switchTab(id);
 function seekTurn(i){
  if(!turns[i])return;
+ if(isLive()){
+  stopLive();
+  if(timing)seekLive(timing.frames[turns[i].frame]);
+  return;
+ }
  video.pause();video.currentTime=turns[i].frame/20;sync();
 }
 $('sequence').onclick=e=>{const b=e.target.closest('button');if(b)seekTurn(Number(b.dataset.n))};
 $('earlier').onclick=$('back').onclick=()=>seekTurn(current-1);
 $('later').onclick=$('forward').onclick=()=>seekTurn(current+1);
-$('scrub').oninput=e=>{video.currentTime=Number(e.target.value);sync()};
-$('speed').onchange=e=>video.playbackRate=Number(e.target.value);
+$('scrub').oninput=e=>{
+ if(isLive())seekLive(Number(e.target.value));
+ else{video.currentTime=Number(e.target.value);sync()}
+};
+$('speed').onchange=e=>{
+ if(isLive())streamSpeed=e.target.value;
+ else{fastSpeed=e.target.value;video.playbackRate=Number(fastSpeed)}
+};
 $('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',String(video.loop=!video.loop))};
 $('views').onclick=e=>{
  if(!e.target.dataset.view)return;
@@ -190,23 +362,24 @@ $('full').onclick=async()=>{
  catch{error('此浏览器不支持全屏。')}
 };
 $('canvas').onclick=$('play').onclick=()=>{
+ if(isLive()){if(livePlaying)stopLive();else startLive();return}
  if(video.paused)video.play().catch(e=>{if(e.name!=='AbortError')error('视频播放失败，请使用支持 WebM 的浏览器。')});
  else video.pause();
 };
 let raf;
 function animate(){sync();if(!video.paused)raf=requestAnimationFrame(animate)}
 video.onplay=()=>{$('center').hidden=true;$('play').innerHTML=svg('pause');cancelAnimationFrame(raf);animate()};
-function paused(){cancelAnimationFrame(raf);$('play').innerHTML=svg('play');$('center').hidden=video.currentTime>0&&!video.ended}
+function paused(){cancelAnimationFrame(raf);if(isLive())return;$('play').innerHTML=svg('play');$('center').hidden=video.currentTime>0&&!video.ended}
 video.onpause=video.onended=paused;
 video.onloadeddata=()=>{paused();sync()};
 video.ontimeupdate=sync;video.onseeked=()=>{if(video.paused)paused();sync()};
 video.onerror=()=>error('无法载入视频，请刷新页面或使用支持 WebM 的浏览器。');
 $('share').onclick=async()=>{
- const address=location.href.split('#')[0]+'#'+run.id+'/'+Math.max(0,current);
+ const address=location.href.split('#')[0]+'#'+run.id+'/'+Math.max(0,current)+(isLive()?'/live/'+liveTime.toFixed(4):'');
  try{await navigator.clipboard.writeText(address);$('share').innerHTML=svg('check')+'已复制';clearTimeout(timer);timer=setTimeout(()=>$('share').innerHTML=svg('share')+'复制链接',1700)}
  catch{prompt('复制当前轨迹和轮次的链接',address)}
 };
-$('overview').onclick=()=>{video.pause();$('stats').showModal()};
+$('overview').onclick=()=>{video.pause();stopLive();$('stats').showModal()};
 $('dismiss').onclick=()=>$('stats').close();
 document.onkeydown=e=>{
  if($('stats').open)return;

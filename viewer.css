@@ -74,7 +74,7 @@ video{display:block;width:100%;height:100%}
 #canvas[data-view=both] .cam2{left:calc(50% + 12px)}
 #center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:56px;height:56px;background:#102126cb;border:1px solid #ffffff78;z-index:2;backdrop-filter:blur(5px)}
 #center svg{width:25px;height:25px}
-#player #center:hover,#play:hover{background:var(--green)}
+#player #center:hover{background:var(--green)}
 .controls{padding:11px 17px 13px}
 .rail{position:relative;height:24px;display:flex;align-items:center}
 #scrub{appearance:none;margin:0;border:0;background:linear-gradient(to right,#5de0bd var(--p,0%),#52636b var(--p,0%));border-radius:4px;width:100%;height:5px;cursor:pointer}
@@ -84,6 +84,7 @@ video{display:block;width:100%;height:100%}
 .transport{gap:7px;margin-top:3px}
 .transport button{width:32px;height:32px;padding:0}
 #play{border-radius:50%;background:#63e0be;color:#102126;width:36px;height:36px}
+#player #play:hover{background:#95f8df}
 #clock{font:13px ui-monospace,monospace;margin-left:6px}
 #speed{background:#293b42;border:0;border-radius:6px;padding:5px;color:white;font-size:13px}
 #loop[aria-pressed=true]{color:#5de0bd;background:#254b47}
@@ -126,3 +127,22 @@ td:first-child,th:first-child{text-align:left}
 @media(max-width:930px){.shell{display:block}aside{position:fixed;left:0;top:0;width:min(340px,90vw);height:100dvh;z-index:5;visibility:hidden}aside.open{visibility:visible}#shade{position:fixed;inset:0;z-index:4}#menu,#closeLib{display:flex!important}header{padding:0 14px;gap:12px}#menu{padding:5px}#totals{display:none}}
 @media(max-width:640px){header{height:57px;gap:7px;padding:0 10px}.brand{font-size:18px;gap:6px}.brand svg{width:27px}.brandSub{font-size:12px;padding-left:8px}#overview{font-size:12px;padding:6px}#overview svg{display:none}main{padding:15px 12px 25px}.switcher{gap:7px;margin:15px 0 12px}.switcher>b{font-size:12px}#trials{gap:4px}#trials button{min-width:28px;padding:5px}#position{display:none}.arrows button{padding:6px}.bar{padding:9px 10px;min-height:44px;font-size:12px}#views button{padding:4px 8px}.label{font-size:10px;top:6px;left:6px}#canvas[data-view=both] .cam2{left:calc(50% + 6px)}#center{width:41px;height:41px}.transport{gap:2px}#clock{font-size:11px;margin-left:2px}.controls{padding:4px 9px 10px}.transport button{width:28px}#play{height:30px;width:30px}.facts{margin:12px 0 9px;padding:12px 0}.facts div{padding:0 8px}.facts b{font-size:16px}.facts small,.hint{font-size:11px}#instruction{font-size:13px}.workspace{gap:14px}#speed{font-size:12px;padding:4px 2px}.record{height:420px}}
 @media(max-width:365px){#loop,.switcher>b{display:none}}
+#tabs{padding:0 7px;gap:0}
+#tabs button{font-size:13px;gap:4px}
+.record{container-type:inline-size;min-width:0}
+@container(max-width:315px){#tabs button svg{display:none}}
+#stream{height:0;min-height:0;flex:1 1 auto;display:flex;flex-direction:column}
+.status{margin:0 14px 8px;padding:8px 10px;background:var(--pale);border-radius:7px;color:var(--green);font-size:12px;justify-content:space-between}
+#phase:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+#progress{color:#235c55}
+#transcript{padding:0 16px 12px;flex:1;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;overflow-anchor:none}
+#partial{font:14px/1.7 Arial,sans-serif;color:#324650;margin:0}
+#partial.writing:after{display:inline-block;content:'';width:2px;height:1.1em;background:var(--green);vertical-align:text-bottom;margin-left:2px}
+#waiting{color:var(--sub);font-size:13px;padding:10px 0}
+.liveTools{padding:10px;border-top:1px solid var(--line);justify-content:space-between;gap:4px}
+.liveTools button{font-size:12px;padding:7px 4px;flex:1;background:#f1f5f6}
+.liveTools button:hover{background:#dbe8ea}
+#follow[aria-pressed=true]{color:var(--green);background:var(--pale)}
+#follow[aria-pressed=true]:before{content:'✓'}
+#player.real #clock{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:480px){#player.real #clock{font-size:10px;margin:0}#player.real #loop{display:none}}
