@@ -1,0 +1,161 @@
+﻿id,suite,task,trial,instruction,steps,turns,duration,tokens
+libero_10-t00-i03-xhigh,libero_10,0,3,put both the alphabet soup and the tomato sauce in the basket,293,21,1236.322,14320
+libero_10-t00-i04-xhigh,libero_10,0,4,put both the alphabet soup and the tomato sauce in the basket,321,24,2464.6783,36479
+libero_10-t00-i05-xhigh,libero_10,0,5,put both the alphabet soup and the tomato sauce in the basket,276,25,1604.8001,19330
+libero_10-t00-i06-xhigh,libero_10,0,6,put both the alphabet soup and the tomato sauce in the basket,332,23,1181.7784,12301
+libero_10-t00-i08-xhigh,libero_10,0,8,put both the alphabet soup and the tomato sauce in the basket,255,17,627.8247,17423
+libero_10-t01-i00-xhigh,libero_10,1,0,put both the cream cheese box and the butter in the basket,381,31,2959.9353,39878
+libero_10-t01-i01-xhigh,libero_10,1,1,put both the cream cheese box and the butter in the basket,301,22,777.1484,7387
+libero_10-t01-i03-xhigh,libero_10,1,3,put both the cream cheese box and the butter in the basket,297,22,759.0092,7040
+libero_10-t01-i05-xhigh,libero_10,1,5,put both the cream cheese box and the butter in the basket,398,35,3720.5049,71723
+libero_10-t02-i01-xhigh,libero_10,2,1,turn on the stove and put the moka pot on it,258,18,1125.3498,12640
+libero_10-t02-i02-xhigh,libero_10,2,2,turn on the stove and put the moka pot on it,276,20,2926.5846,45735
+libero_10-t02-i05-xhigh,libero_10,2,5,turn on the stove and put the moka pot on it,256,16,1141.2842,18911
+libero_10-t02-i07-xhigh,libero_10,2,7,turn on the stove and put the moka pot on it,256,17,887.4906,21848
+libero_10-t04-i00-xhigh,libero_10,4,0,put the white mug on the right plate and put the yellow and white mug on the left plate,284,22,676.9755,7505
+libero_10-t04-i02-xhigh,libero_10,4,2,put the white mug on the right plate and put the yellow and white mug on the left plate,371,31,1548.724,19372
+libero_10-t04-i03-xhigh,libero_10,4,3,put the white mug on the right plate and put the yellow and white mug on the left plate,340,29,1844.1717,42927
+libero_10-t04-i04-xhigh,libero_10,4,4,put the white mug on the right plate and put the yellow and white mug on the left plate,316,25,1917.7234,27074
+libero_10-t04-i05-xhigh,libero_10,4,5,put the white mug on the right plate and put the yellow and white mug on the left plate,298,29,427.3956,9990
+libero_10-t06-i03-xhigh,libero_10,6,3,put the white mug on the plate and put the chocolate pudding to the left of the plate,227,19,513.4013,8431
+libero_10-t06-i04-xhigh,libero_10,6,4,put the white mug on the plate and put the chocolate pudding to the left of the plate,271,23,1298.296,23939
+libero_10-t06-i08-xhigh,libero_10,6,8,put the white mug on the plate and put the chocolate pudding to the left of the plate,312,23,551.6319,11789
+libero_10-t06-i09-xhigh,libero_10,6,9,put the white mug on the plate and put the chocolate pudding to the left of the plate,255,18,780.3718,18446
+libero_10-t07-i00-xhigh,libero_10,7,0,put both the alphabet soup and the cream cheese box in the basket,239,20,810.8187,8761
+libero_10-t07-i01-xhigh,libero_10,7,1,put both the alphabet soup and the cream cheese box in the basket,293,24,1155.705,12939
+libero_10-t07-i02-xhigh,libero_10,7,2,put both the alphabet soup and the cream cheese box in the basket,316,25,981.0893,10260
+libero_10-t07-i03-xhigh,libero_10,7,3,put both the alphabet soup and the cream cheese box in the basket,252,20,637.7898,10602
+libero_10-t07-i04-xhigh,libero_10,7,4,put both the alphabet soup and the cream cheese box in the basket,321,23,543.3912,13340
+libero_10-t08-i12-xhigh,libero_10,8,12,put both moka pots on the stove,478,35,1835.5289,36861
+libero_goal-t01-i00-xhigh,libero_goal,1,0,put the bowl on the stove,106,12,527.3509,4987
+libero_goal-t01-i01-xhigh,libero_goal,1,1,put the bowl on the stove,111,9,424.7582,5223
+libero_goal-t01-i02-xhigh,libero_goal,1,2,put the bowl on the stove,104,10,445.3761,4701
+libero_goal-t01-i03-xhigh,libero_goal,1,3,put the bowl on the stove,103,10,584.6333,5867
+libero_goal-t01-i04-xhigh,libero_goal,1,4,put the bowl on the stove,98,8,517.2051,5569
+libero_goal-t02-i00-xhigh,libero_goal,2,0,put the wine bottle on top of the cabinet,126,12,945.3559,11601
+libero_goal-t02-i01-xhigh,libero_goal,2,1,put the wine bottle on top of the cabinet,235,15,2377.7737,32721
+libero_goal-t02-i04-xhigh,libero_goal,2,4,put the wine bottle on top of the cabinet,100,8,810.8044,9965
+libero_goal-t02-i05-xhigh,libero_goal,2,5,put the wine bottle on top of the cabinet,105,10,550.524,13057
+libero_goal-t02-i06-xhigh,libero_goal,2,6,put the wine bottle on top of the cabinet,146,14,524.5553,18186
+libero_goal-t04-i00-xhigh,libero_goal,4,0,put the bowl on top of the cabinet,157,13,827.8276,9294
+libero_goal-t04-i01-xhigh,libero_goal,4,1,put the bowl on top of the cabinet,190,13,1158.939,13928
+libero_goal-t04-i02-xhigh,libero_goal,4,2,put the bowl on top of the cabinet,188,16,1657.182,21389
+libero_goal-t04-i03-xhigh,libero_goal,4,3,put the bowl on top of the cabinet,159,12,1087.1557,12620
+libero_goal-t04-i04-xhigh,libero_goal,4,4,put the bowl on top of the cabinet,132,11,1801.5658,26921
+libero_goal-t05-i10-xhigh,libero_goal,5,10,push the plate to the front of the stove,214,17,2659.2817,52222
+libero_goal-t06-i00-xhigh,libero_goal,6,0,put the cream cheese in the bowl,161,14,649.0165,6792
+libero_goal-t06-i01-xhigh,libero_goal,6,1,put the cream cheese in the bowl,163,15,1313.6422,16441
+libero_goal-t06-i02-xhigh,libero_goal,6,2,put the cream cheese in the bowl,98,10,358.9279,4320
+libero_goal-t06-i04-xhigh,libero_goal,6,4,put the cream cheese in the bowl,100,10,396.257,3733
+libero_goal-t06-i05-xhigh,libero_goal,6,5,put the cream cheese in the bowl,176,15,713.0156,23491
+libero_goal-t07-i00-xhigh,libero_goal,7,0,turn on the stove,89,6,353.6463,4246
+libero_goal-t07-i01-xhigh,libero_goal,7,1,turn on the stove,90,6,732.8758,8925
+libero_goal-t07-i02-xhigh,libero_goal,7,2,turn on the stove,92,6,902.2384,10452
+libero_goal-t07-i03-xhigh,libero_goal,7,3,turn on the stove,98,7,303.9861,5062
+libero_goal-t07-i04-xhigh,libero_goal,7,4,turn on the stove,94,5,201.23,5169
+libero_goal-t08-i00-xhigh,libero_goal,8,0,put the bowl on the plate,109,11,741.6856,8705
+libero_goal-t08-i01-xhigh,libero_goal,8,1,put the bowl on the plate,130,13,487.2507,5113
+libero_goal-t08-i03-xhigh,libero_goal,8,3,put the bowl on the plate,100,10,393.1569,6503
+libero_goal-t08-i04-xhigh,libero_goal,8,4,put the bowl on the plate,94,10,345.7258,4625
+libero_goal-t08-i05-xhigh,libero_goal,8,5,put the bowl on the plate,107,9,169.0296,3994
+libero_goal-t09-i01-xhigh,libero_goal,9,1,put the wine bottle on the rack,68,6,511.5746,5803
+libero_goal-t09-i02-xhigh,libero_goal,9,2,put the wine bottle on the rack,78,7,709.1794,8191
+libero_goal-t09-i03-xhigh,libero_goal,9,3,put the wine bottle on the rack,76,7,928.9355,10737
+libero_goal-t09-i04-xhigh,libero_goal,9,4,put the wine bottle on the rack,89,6,435.4678,6470
+libero_goal-t09-i06-xhigh,libero_goal,9,6,put the wine bottle on the rack,71,7,377.8215,14220
+libero_object-t00-i03-xhigh,libero_object,0,3,pick up the alphabet soup and place it in the basket,153,13,799.1673,8941
+libero_object-t00-i04-xhigh,libero_object,0,4,pick up the alphabet soup and place it in the basket,131,8,402.7363,4415
+libero_object-t00-i05-xhigh,libero_object,0,5,pick up the alphabet soup and place it in the basket,141,12,533.6845,5813
+libero_object-t00-i06-xhigh,libero_object,0,6,pick up the alphabet soup and place it in the basket,147,13,653.3475,7168
+libero_object-t00-i07-xhigh,libero_object,0,7,pick up the alphabet soup and place it in the basket,147,12,240.0294,4802
+libero_object-t01-i00-xhigh,libero_object,1,0,pick up the cream cheese and place it in the basket,114,9,533.6668,5874
+libero_object-t01-i01-xhigh,libero_object,1,1,pick up the cream cheese and place it in the basket,112,10,485.9258,5428
+libero_object-t01-i03-xhigh,libero_object,1,3,pick up the cream cheese and place it in the basket,166,14,1195.3084,14078
+libero_object-t01-i04-xhigh,libero_object,1,4,pick up the cream cheese and place it in the basket,118,9,372.1896,3557
+libero_object-t01-i06-xhigh,libero_object,1,6,pick up the cream cheese and place it in the basket,124,10,185.4414,5193
+libero_object-t02-i00-xhigh,libero_object,2,0,pick up the salad dressing and place it in the basket,128,12,686.461,7557
+libero_object-t02-i01-xhigh,libero_object,2,1,pick up the salad dressing and place it in the basket,108,9,309.1355,3819
+libero_object-t02-i02-xhigh,libero_object,2,2,pick up the salad dressing and place it in the basket,115,9,765.8443,8587
+libero_object-t02-i03-xhigh,libero_object,2,3,pick up the salad dressing and place it in the basket,128,12,838.0931,9234
+libero_object-t02-i04-xhigh,libero_object,2,4,pick up the salad dressing and place it in the basket,130,12,885.6042,10911
+libero_object-t03-i00-xhigh,libero_object,3,0,pick up the bbq sauce and place it in the basket,137,12,748.1302,9025
+libero_object-t03-i01-xhigh,libero_object,3,1,pick up the bbq sauce and place it in the basket,149,11,1020.0988,11927
+libero_object-t03-i02-xhigh,libero_object,3,2,pick up the bbq sauce and place it in the basket,111,10,405.8718,4482
+libero_object-t03-i04-xhigh,libero_object,3,4,pick up the bbq sauce and place it in the basket,131,11,846.2239,14717
+libero_object-t03-i05-xhigh,libero_object,3,5,pick up the bbq sauce and place it in the basket,121,10,456.0975,13191
+libero_object-t04-i00-xhigh,libero_object,4,0,pick up the ketchup and place it in the basket,146,14,827.74,9432
+libero_object-t04-i01-xhigh,libero_object,4,1,pick up the ketchup and place it in the basket,140,13,617.5564,6633
+libero_object-t04-i02-xhigh,libero_object,4,2,pick up the ketchup and place it in the basket,155,15,818.0097,9438
+libero_object-t04-i03-xhigh,libero_object,4,3,pick up the ketchup and place it in the basket,168,14,758.1373,8031
+libero_object-t04-i04-xhigh,libero_object,4,4,pick up the ketchup and place it in the basket,127,9,705.243,8591
+libero_object-t05-i00-xhigh,libero_object,5,0,pick up the tomato sauce and place it in the basket,125,9,401.2001,4364
+libero_object-t05-i01-xhigh,libero_object,5,1,pick up the tomato sauce and place it in the basket,137,12,574.7717,6832
+libero_object-t05-i02-xhigh,libero_object,5,2,pick up the tomato sauce and place it in the basket,132,10,372.7821,4065
+libero_object-t05-i03-xhigh,libero_object,5,3,pick up the tomato sauce and place it in the basket,114,8,266.4233,4286
+libero_object-t05-i04-xhigh,libero_object,5,4,pick up the tomato sauce and place it in the basket,114,8,398.2309,3960
+libero_object-t06-i00-xhigh,libero_object,6,0,pick up the butter and place it in the basket,128,10,612.2238,7573
+libero_object-t06-i01-xhigh,libero_object,6,1,pick up the butter and place it in the basket,141,11,504.7908,5413
+libero_object-t06-i02-xhigh,libero_object,6,2,pick up the butter and place it in the basket,126,8,561.5552,6326
+libero_object-t06-i03-xhigh,libero_object,6,3,pick up the butter and place it in the basket,145,12,721.0533,13872
+libero_object-t06-i04-xhigh,libero_object,6,4,pick up the butter and place it in the basket,140,9,323.7904,7879
+libero_object-t07-i00-xhigh,libero_object,7,0,pick up the milk and place it in the basket,159,12,610.0703,6956
+libero_object-t07-i01-xhigh,libero_object,7,1,pick up the milk and place it in the basket,144,12,566.7406,6153
+libero_object-t07-i02-xhigh,libero_object,7,2,pick up the milk and place it in the basket,162,14,1177.6711,14303
+libero_object-t07-i03-xhigh,libero_object,7,3,pick up the milk and place it in the basket,140,12,570.3547,10207
+libero_object-t07-i04-xhigh,libero_object,7,4,pick up the milk and place it in the basket,135,11,440.1762,12343
+libero_object-t08-i00-xhigh,libero_object,8,0,pick up the chocolate pudding and place it in the basket,131,12,714.976,7960
+libero_object-t08-i01-xhigh,libero_object,8,1,pick up the chocolate pudding and place it in the basket,126,10,493.2744,5882
+libero_object-t08-i02-xhigh,libero_object,8,2,pick up the chocolate pudding and place it in the basket,130,10,358.4205,3938
+libero_object-t08-i03-xhigh,libero_object,8,3,pick up the chocolate pudding and place it in the basket,134,11,350.6886,5590
+libero_object-t08-i04-xhigh,libero_object,8,4,pick up the chocolate pudding and place it in the basket,140,13,263.6468,5868
+libero_object-t09-i00-xhigh,libero_object,9,0,pick up the orange juice and place it in the basket,136,11,621.7733,7526
+libero_object-t09-i01-xhigh,libero_object,9,1,pick up the orange juice and place it in the basket,114,10,404.4014,4370
+libero_object-t09-i02-xhigh,libero_object,9,2,pick up the orange juice and place it in the basket,131,12,523.1709,5267
+libero_object-t09-i03-xhigh,libero_object,9,3,pick up the orange juice and place it in the basket,127,12,337.839,5502
+libero_object-t09-i04-xhigh,libero_object,9,4,pick up the orange juice and place it in the basket,138,11,243.5443,6045
+libero_spatial-t00-i03-xhigh,libero_spatial,0,3,pick up the black bowl between the plate and the ramekin and place it on the plate,116,10,490.3656,5799
+libero_spatial-t00-i04-xhigh,libero_spatial,0,4,pick up the black bowl between the plate and the ramekin and place it on the plate,119,11,843.3756,9682
+libero_spatial-t00-i05-xhigh,libero_spatial,0,5,pick up the black bowl between the plate and the ramekin and place it on the plate,122,12,576.4427,6157
+libero_spatial-t00-i06-xhigh,libero_spatial,0,6,pick up the black bowl between the plate and the ramekin and place it on the plate,119,10,857.9568,9333
+libero_spatial-t00-i07-xhigh,libero_spatial,0,7,pick up the black bowl between the plate and the ramekin and place it on the plate,113,9,237.5333,4419
+libero_spatial-t01-i00-xhigh,libero_spatial,1,0,pick up the black bowl next to the ramekin and place it on the plate,135,10,927.6546,6103
+libero_spatial-t01-i01-xhigh,libero_spatial,1,1,pick up the black bowl next to the ramekin and place it on the plate,144,12,1412.7385,17264
+libero_spatial-t01-i02-xhigh,libero_spatial,1,2,pick up the black bowl next to the ramekin and place it on the plate,136,12,709.1471,7603
+libero_spatial-t01-i03-xhigh,libero_spatial,1,3,pick up the black bowl next to the ramekin and place it on the plate,142,12,886.275,10203
+libero_spatial-t01-i04-xhigh,libero_spatial,1,4,pick up the black bowl next to the ramekin and place it on the plate,145,12,683.833,7462
+libero_spatial-t02-i00-xhigh,libero_spatial,2,0,pick up the black bowl from table center and place it on the plate,135,11,434.8649,4536
+libero_spatial-t02-i01-xhigh,libero_spatial,2,1,pick up the black bowl from table center and place it on the plate,125,11,623.7253,6329
+libero_spatial-t02-i02-xhigh,libero_spatial,2,2,pick up the black bowl from table center and place it on the plate,122,11,431.422,4867
+libero_spatial-t02-i03-xhigh,libero_spatial,2,3,pick up the black bowl from table center and place it on the plate,121,11,520.9019,5119
+libero_spatial-t02-i04-xhigh,libero_spatial,2,4,pick up the black bowl from table center and place it on the plate,122,9,223.6028,4181
+libero_spatial-t03-i00-xhigh,libero_spatial,3,0,pick up the black bowl on the cookie box and place it on the plate,131,10,447.9314,4507
+libero_spatial-t03-i01-xhigh,libero_spatial,3,1,pick up the black bowl on the cookie box and place it on the plate,122,8,377.944,4278
+libero_spatial-t03-i02-xhigh,libero_spatial,3,2,pick up the black bowl on the cookie box and place it on the plate,153,12,522.732,5408
+libero_spatial-t03-i03-xhigh,libero_spatial,3,3,pick up the black bowl on the cookie box and place it on the plate,165,14,856.7925,8883
+libero_spatial-t03-i04-xhigh,libero_spatial,3,4,pick up the black bowl on the cookie box and place it on the plate,144,12,835.1112,9693
+libero_spatial-t04-i04-xhigh,libero_spatial,4,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,177,14,944.288,10754
+libero_spatial-t04-i06-xhigh,libero_spatial,4,6,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,163,13,1540.5289,26881
+libero_spatial-t04-i10-xhigh,libero_spatial,4,10,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,201,15,735.1223,13957
+libero_spatial-t04-i11-xhigh,libero_spatial,4,11,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,207,16,1127.7703,33017
+libero_spatial-t05-i00-xhigh,libero_spatial,5,0,pick up the black bowl on the ramekin and place it on the plate,132,12,516.1908,5597
+libero_spatial-t05-i01-xhigh,libero_spatial,5,1,pick up the black bowl on the ramekin and place it on the plate,142,11,591.8533,6120
+libero_spatial-t05-i02-xhigh,libero_spatial,5,2,pick up the black bowl on the ramekin and place it on the plate,163,12,664.073,6921
+libero_spatial-t05-i03-xhigh,libero_spatial,5,3,pick up the black bowl on the ramekin and place it on the plate,129,11,495.7536,7770
+libero_spatial-t05-i04-xhigh,libero_spatial,5,4,pick up the black bowl on the ramekin and place it on the plate,141,10,326.401,6865
+libero_spatial-t06-i01-xhigh,libero_spatial,6,1,pick up the black bowl next to the cookie box and place it on the plate,169,11,665.9756,7192
+libero_spatial-t06-i02-xhigh,libero_spatial,6,2,pick up the black bowl next to the cookie box and place it on the plate,154,12,863.7721,9221
+libero_spatial-t06-i03-xhigh,libero_spatial,6,3,pick up the black bowl next to the cookie box and place it on the plate,145,10,495.484,7560
+libero_spatial-t06-i04-xhigh,libero_spatial,6,4,pick up the black bowl next to the cookie box and place it on the plate,180,15,912.8652,13333
+libero_spatial-t06-i05-xhigh,libero_spatial,6,5,pick up the black bowl next to the cookie box and place it on the plate,153,11,379.3621,10689
+libero_spatial-t07-i00-xhigh,libero_spatial,7,0,pick up the black bowl on the stove and place it on the plate,159,13,774.296,8714
+libero_spatial-t07-i01-xhigh,libero_spatial,7,1,pick up the black bowl on the stove and place it on the plate,145,12,1041.4951,11653
+libero_spatial-t07-i02-xhigh,libero_spatial,7,2,pick up the black bowl on the stove and place it on the plate,151,12,901.6433,9985
+libero_spatial-t07-i03-xhigh,libero_spatial,7,3,pick up the black bowl on the stove and place it on the plate,142,12,444.9068,6948
+libero_spatial-t07-i04-xhigh,libero_spatial,7,4,pick up the black bowl on the stove and place it on the plate,137,10,313.9037,5709
+libero_spatial-t08-i00-xhigh,libero_spatial,8,0,pick up the black bowl next to the plate and place it on the plate,134,11,870.8512,9657
+libero_spatial-t08-i01-xhigh,libero_spatial,8,1,pick up the black bowl next to the plate and place it on the plate,131,10,760.6722,8181
+libero_spatial-t08-i04-xhigh,libero_spatial,8,4,pick up the black bowl next to the plate and place it on the plate,138,10,591.6515,13224
+libero_spatial-t08-i05-xhigh,libero_spatial,8,5,pick up the black bowl next to the plate and place it on the plate,157,14,928.3889,14485
+libero_spatial-t08-i06-xhigh,libero_spatial,8,6,pick up the black bowl next to the plate and place it on the plate,150,14,382.7437,11744
+libero_spatial-t09-i02-xhigh,libero_spatial,9,2,pick up the black bowl on the wooden cabinet and place it on the plate,199,15,1311.5314,15175
+libero_spatial-t09-i06-xhigh,libero_spatial,9,6,pick up the black bowl on the wooden cabinet and place it on the plate,195,13,789.1272,12906

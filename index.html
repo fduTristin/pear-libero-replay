@@ -1,324 +1,71 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PEAR · LIBERO 回放室</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#192538;--muted:#69768a;--rule:#dce2e9;--teal:#007968;--purple:#7351be;--paper:white;--pale:#f3f6f9}
-body{margin:0;color:var(--ink);background:var(--pale);font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-button,input,select{color:inherit;font:inherit}
-button,a{touch-action:manipulation;cursor:pointer}
-button,.link{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:white;border:1px solid var(--rule);border-radius:8px;padding:7px 12px;font-size:13px;white-space:nowrap;text-decoration:none;color:inherit}
-button:hover,.link:hover{background:#f0f5fc;border-color:#98a9c1}
-button:disabled{cursor:default;opacity:.5}
-button.on,.primary{background:#20314b;color:white;border-color:#20314b}
-.primary:hover{background:#37526f}
-button:focus-visible,a:focus-visible{outline:3px solid #889eed}
-h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.4px}h2{font-size:17px}
-small,.muted{font-size:12px;color:var(--muted)}
-b,strong{font-weight:650}
-.mono,.num,time,.eyebrow{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
-.eyebrow{letter-spacing:1px;font-weight:600;font-size:11px}
-main,header>div{max-width:1580px;margin:auto;padding:0 3vw}
-header{background:#132239;color:white}
-header>div,.row,.line,.toolbar{display:flex;align-items:center;gap:10px}
-header>div{height:62px}header small{color:#bccbdb}
-.logo{font-size:21px;font-weight:800;letter-spacing:2px}
-.icon{display:grid;grid-template-columns:repeat(2,8px);gap:3px;transform:rotate(12deg);margin-right:3px}
-.icon i{height:8px;border-radius:50% 50% 50% 1px;background:#65debf}.icon i:last-child{opacity:.5}
-.line{justify-content:space-between}
-.toolbar{flex-wrap:wrap}
-.spacer{flex:1}
-header button{background:#263951;border-color:#40536c;color:white}header button:hover{background:#394e69}
-main{padding-top:20px;padding-bottom:32px}
-.summary{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
-.summary strong{font-size:23px}
-.medium{color:var(--teal)}.xhigh{color:var(--purple)}
-.card,.panel{background:white;border:1px solid var(--rule);border-radius:14px;box-shadow:0 2px 4px #13223905;overflow:hidden;min-width:0}
-#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
-.card{padding:12px 15px}
-.card.chosen{box-shadow:0 0 0 1px #395d88;border-color:#395d88}
-.card .line{margin-bottom:7px}
-.card .pick{border:none;padding:0;background:none;font-size:15px;font-weight:700}
-.card .pick:hover{text-decoration:underline}
-.grid{display:grid;grid-template-columns:72px repeat(3,minmax(22px,1fr)) 32px;gap:5px;align-items:center;margin-top:5px;text-align:center;font-size:12px}
-.grid b{text-align:left}
-.cell{padding:3px;background:#e6f5ef;border:1px solid transparent;color:#067668;border-radius:5px;font:600 12px/1.2 ui-monospace,monospace}
-.fail{color:#b74b2a;background:#fff0e9}.cell.active{outline:2px solid currentColor;outline-offset:1px}
-#layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start}
-.pad{padding:16px 18px}
-#instruction{margin-top:6px;color:#495974;font-size:14px}
-.badge{font-size:12px;font-weight:650;display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;background:#f0f3f8;gap:6px}
-.badge.medium{background:#dcf5ee}.badge.xhigh{background:#f0eafd}
-#monitor{position:relative;background:#101b2a;line-height:0}
-video{width:100%;display:block;aspect-ratio:2;object-fit:contain}
-.cam{position:absolute;top:10px;left:10px;border-radius:5px;font:11px/1.5 monospace;color:#fff;background:#101928c9;padding:3px 8px;pointer-events:none}
-.cam.w{left:calc(50% + 10px)}
-#monitor:after{content:"";position:absolute;left:50%;height:100%;top:0;width:2px;background:white;opacity:.6;pointer-events:none}
-#timeline{position:relative;margin:12px 0;height:20px;background:#e6ebf1;border-radius:4px}
-#timeline input{width:100%;position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;height:100%}
-#timeline i{position:absolute;top:0;bottom:0;background:#a2b7d0;border-right:1px solid white;border-radius:3px}
-#timeline i.act{background:#e29948;min-width:2px}
-#needle{position:absolute;top:-4px;bottom:-4px;width:3px;background:#0c263f;box-shadow:0 0 0 1px white;border-radius:2px;pointer-events:none}
-#play{width:76px}
-#status{font-size:13px;color:#28618c}
-#status.action{color:#b95d0b}
-#metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
-#metrics div{padding:11px 14px}
-#metrics strong{display:block;font-size:17px}
-.tabs{padding:12px 15px;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:6px}
-.tabs button{font-weight:550;padding:6px 9px;border-color:transparent}
-.tabs button.on{color:#183d6a;background:#e8f0fb}
-#read{height:clamp(420px,46vw,740px);overflow:auto;overscroll-behavior:contain;padding:0 16px 20px;scrollbar-width:thin}
-.turn{padding:15px 0;border-bottom:1px solid var(--rule)}
-.turn .jump{border:none;border-radius:5px;padding:4px 7px;background:#f1f4f8;font:12px monospace}
-.turn.focus .jump{background:#20314b;color:#fff}
-pre{font:13px/1.65 ui-monospace,"Cascadia Mono",monospace;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;margin:9px 0}
-details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:600;color:#465a74}
-.thought{border-left:2px solid #aeadcf;padding-left:13px;color:#43526a}
-.code{background:#162639;color:#e2f4ed;border-radius:9px;padding:12px 14px}
-.tool{border:1px solid #ecd7bc;background:#fffbf4;border-radius:9px;padding:10px 12px;margin:10px 0}
-.tool b{color:#924f15}
-#search{border:1px solid var(--rule);border-radius:7px;width:125px;padding:6px 9px;font-size:13px}
-mark{background:#ffe395}
-#foot{padding:12px 0;display:flex;flex-wrap:wrap;gap:16px}
-dialog{max-width:min(1120px,96vw);max-height:92vh;border:1px solid var(--rule);border-radius:16px;padding:22px;color:inherit}
-dialog::backdrop{background:#10213c88}
-table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px;text-align:right;white-space:nowrap}
-td,th{border-bottom:1px solid var(--rule);padding:7px 10px}th{background:var(--pale)}
-td:first-child,th:first-child{text-align:left}
-#obs img{width:50%;height:auto}
-#obs{line-height:0;margin-top:12px}
-#method{max-width:720px}#method p{margin-top:14px}
-@media(max-width:1000px){#cards{grid-template-columns:repeat(2,1fr)}#layout{grid-template-columns:1fr}.summary{gap:12px}#read{height:480px}}
-@media(max-width:600px){.hide{display:none}#cards{gap:7px}.card{padding:8px}.grid{grid-template-columns:46px repeat(3,1fr);font-size:10px;gap:4px}.grid span:last-child{display:none}.cell{font-size:10px;padding:4px 1px}.card .pick{font-size:13px}.pad{padding:12px}#metrics div{padding:8px}.summary strong{font-size:17px}header>div{gap:6px}.tabs{padding:8px}#search{width:105px}h1{font-size:17px}button{padding:6px 8px}}
-</style></head>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEAR · LIBERO 轨迹回放</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="viewer.css">
+<script defer src="viewer.js"></script>
+</head>
 <body>
-<header><div><span class="icon"><i></i><i></i><i></i><i></i></span><span class="logo">PEAR</span><small> /　 LIBERO</small><span class="spacer"></span><small class="hide">Qwen3.8-27B-PEAR-LIBERO_only　·　BF16 / TP4</small><button onclick="showStats()">对比明细</button><button onclick="$('method').showModal()">实验说明</button></div></header>
+<header>
+  <button id="menu" aria-label="选择任务" data-icon="menu"></button>
+  <div class="brand"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b7868"/><path d="M10 25H6m2-1 5-10 9-4 4 6m-3 0 3 3 3-3" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="14" r="3.2" stroke="#fff" fill="#0b7868" stroke-width="2"/><circle cx="22" cy="10" r="2.5" fill="#bdffcb"/></svg>PEAR</div>
+  <span class="brandSub">LIBERO 轨迹回放</span>
+  <div class="grow"></div><span id="totals"></span>
+  <button id="overview" class="outlined" data-icon="chart">数据概览</button>
+</header>
+<div id="shade" hidden></div>
+<div class="shell">
+<aside id="library">
+  <div class="filters">
+    <div class="row"><h2>任务库 <span id="count"></span></h2><button id="closeLib" data-icon="close" aria-label="关闭任务库"></button></div>
+    <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索任务、物体或编号" aria-label="搜索任务、物体或编号"><kbd>/</kbd></label>
+    <nav id="suites" aria-label="任务套件"></nav>
+  </div>
+  <div id="tasks"></div>
+</aside>
 <main>
-<div class="line toolbar"><h1>LIBERO 回放室</h1><div id="summary" class="summary"></div></div>
-<div id="cards"></div>
-<div id="layout">
-<div class="panel">
-<div class="pad"><div class="line toolbar"><h2 id="title"></h2><div class="row"><span id="result"></span><button id="switch" onclick="other()"></button></div></div><p id="instruction"></p></div>
-<div id="monitor"><video playsinline muted preload="auto" id="video"></video><span class="cam">01　主视角</span><span class="cam w">02　腕部</span></div>
-<div class="pad">
-<div class="line toolbar"><b id="status"></b><small id="frame"></small><span class="mono" id="time"></span></div>
-<div id="timeline"><div id="bars"></div><div id="needle"></div><input id="seek" type="range" min="0" step="0.001" value="0" aria-label="播放进度"></div>
-<div class="line toolbar">
-<div class="row"><button class="primary" id="play" onclick="toggle()">▶ 播放</button><b class="mono">1×</b><button onclick="skip(-1)" title="上一轮">‹ 上轮</button><select aria-label="选择轮次" id="round" onchange="jump(run.turns[+this.value].start)" style="background:white;border:1px solid var(--rule);border-radius:7px;padding:5px"></select><button onclick="skip(1)">下轮 ›</button></div>
-<div class="row"><button onclick="actionNext()">跳到动作 ↗</button><button onclick="video.requestFullscreen()">全屏</button></div></div>
-<div class="line toolbar" style="margin-top:12px"><small>灰色等首个 token　蓝色接收输出　橙色执行动作</small><button onclick="observation(current)">查看本轮观测</button></div>
-</div>
-<div id="metrics"></div>
-</div>
-<div class="panel">
-<div class="row tabs"><button data-tab="live">同步输出</button><button data-tab="all">完整记录</button><button data-tab="tools">工具调用</button><span class="spacer"></span><input id="search" type="search" placeholder="搜索输出…" aria-label="搜索模型输出"></div>
-<div id="read"></div>
-</div></div>
-<div id="foot" class="muted"><span>空格 播放 / 暂停　　← → 前后 5 秒　　蓝色时间码可定位到对应画面</span><span class="spacer"></span><a href="summary.csv" download>结果 CSV ↓</a><a id="raw" download>轨迹 JSON ↓</a><a id="film" download>双相机视频 ↓</a></div>
+  <div id="error" role="alert" hidden></div>
+  <div class="row meta"><span id="taskID"></span><span class="success" data-icon="check">成功</span><div class="grow"></div><button id="share" data-icon="share">复制链接</button></div>
+  <h1 id="title">正在载入轨迹…</h1>
+  <p id="instruction" lang="en"></p>
+  <div class="row switcher"><b>初始状态</b><div id="trials"></div><div class="grow"></div><div class="arrows"><button id="prev" data-icon="left" title="上一条轨迹" aria-label="上一条轨迹"></button><span id="position"></span><button id="next" data-icon="right" title="下一条轨迹" aria-label="下一条轨迹"></button></div></div>
+  <div class="workspace">
+    <div class="screen">
+      <section id="player">
+        <div class="row bar"><b data-icon="video">相机回放</b><div class="grow"></div><div id="views"><button data-view="both" class="on">双视角</button><button data-view="main">主相机</button><button data-view="wrist">腕部</button></div></div>
+        <div id="canvas" data-view="both">
+          <video id="video" playsinline muted preload="auto" aria-label="机器人动作视频"></video>
+          <div class="label cam1">主相机</div><div class="label cam2">腕部相机</div>
+          <button id="center" data-icon="play" aria-label="播放"></button>
+        </div>
+        <div class="controls">
+          <div class="rail"><div id="marks"></div><input type="range" id="scrub" min="0" max="100" step="0.001" value="0" aria-label="播放进度"></div>
+          <div class="row transport">
+            <button id="back" data-icon="back" title="上一轮 (←)" aria-label="上一轮"></button>
+            <button id="play" data-icon="play" title="播放或暂停 (空格)" aria-label="播放或暂停"></button>
+            <button id="forward" data-icon="forward" title="下一轮 (→)" aria-label="下一轮"></button>
+            <span id="clock"></span><div class="grow"></div>
+            <button id="loop" data-icon="loop" title="循环播放" aria-label="循环播放" aria-pressed="false"></button>
+            <select id="speed" title="播放速度" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <button id="full" data-icon="full" title="全屏" aria-label="全屏"></button>
+          </div>
+        </div>
+      </section>
+      <div class="facts" id="facts"></div>
+      <p class="hint" data-icon="info">20 Hz 动作回放，已跳过推理等待。时间轴上的刻度对应每轮动作。</p>
+    </div>
+    <section class="record">
+      <div id="tabs" class="row"><button id="actions" class="on" data-icon="list">动作序列</button><button id="output" data-icon="text">模型输出</button></div>
+      <div class="row sub"><b id="roundInfo"></b><div class="grow"></div><button id="earlier" data-icon="left" aria-label="上一轮" title="上一轮"></button><button id="later" data-icon="right" aria-label="下一轮" title="下一轮"></button></div>
+      <div id="sequence"></div>
+      <div id="response" hidden></div>
+    </section>
+  </div>
 </main>
-<dialog id="modal"><div class="line"><h2 id="modalTitle"></h2><button onclick="$('modal').close()">关闭 ×</button></div><div id="content"></div></dialog>
-<dialog id="method"><div class="line"><h2>如何阅读这组结果</h2><button onclick="$('method').close()">关闭 ×</button></div>
-<p>每个套件固定任务 0。表中 1、2、3 分别对应初始状态 0、1、2。同一列的两档使用相同的初始观测和逐轮采样种子。每档共 12 条，只能描述这四个任务。</p>
-<p>本地 LIBERO_only 权重版本 63e96d96，使用模型原生模板，两档都启用思考。medium 沿用基础系统提示，xhigh 增加仔细推理的指令。采样温度 1，top-p 0.95，关闭 top-k。上下文上限 65,536 token，保留历史观测和模型输出。</p>
-<p>本地 vLLM 四卡分片，使用 PEAR 的提示、动作规则、控制器和成功判据。仿真连续运行，原生步数上限依次为 220 / 280 / 300 / 520。环境终止且末次动作获得正奖励才算成功。解析失败和达到上限单独标记。</p>
-<p>计时从初始观测开始，1× 保留等待、生成、渲染和记录时间。灰色的首 token 等待包含排队与输入处理，蓝色区间可能出现流式停顿。相机每个控制步更新，模型只接收每轮开始时的两张图。播放过程中相机静止表示没有新画面。原始观测以 PNG 保存，视频为压缩预览。实验开始时另一个八卡训练任务正在运行，部分轨迹在它退出后继续生成。共享 GPU、批处理和上下文缓存都会影响耗时，不能据此衡量纯推理速度。</p>
-<p>同步输出按 vLLM 实际返回的增量时间显示。完整记录展示 PEAR 输出的思考文本、回答和 JSON，包含结束标记。工具调用指控制器执行模型给出的 JSON 动作。可从每轮跳转到发起动作的时刻，或下载原始轨迹查看 token ID 和控制步。</p>
-</dialog>
-<script>
-const runs=[{"id":"libero_spatial-0-medium","trial":0,"suite":"libero_spatial","effort":"medium","success":false,"end":"budget","steps":220,"budget":220,"duration":4080.5612,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","stats":{"duration":4080.5612,"steps":220.0,"tokens":11035.0,"turns":18.0,"calls":18.0,"model_s":3969.674,"tool_s":109.715,"first_wait_s":394.51,"stream_s":3575.164}},{"id":"libero_spatial-0-xhigh","trial":0,"suite":"libero_spatial","effort":"xhigh","success":true,"end":"done","steps":120,"budget":220,"duration":2386.1807,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","stats":{"duration":2386.1807,"steps":120.0,"tokens":4508.0,"turns":10.0,"calls":10.0,"model_s":2323.827,"tool_s":61.7,"first_wait_s":180.353,"stream_s":2143.474}},{"id":"libero_spatial-1-medium","trial":1,"suite":"libero_spatial","effort":"medium","success":false,"end":"budget","steps":220,"budget":220,"duration":7305.4218,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","stats":{"duration":7305.4218,"steps":220.0,"tokens":25758.0,"turns":20.0,"calls":20.0,"model_s":7182.858,"tool_s":119.51,"first_wait_s":1241.799,"stream_s":5941.059}},{"id":"libero_spatial-1-xhigh","trial":1,"suite":"libero_spatial","effort":"xhigh","success":true,"end":"done","steps":118,"budget":220,"duration":3030.4285,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","stats":{"duration":3030.4285,"steps":118.0,"tokens":6537.0,"turns":11.0,"calls":11.0,"model_s":2968.851,"tool_s":60.81,"first_wait_s":295.285,"stream_s":2673.566}},{"id":"libero_spatial-2-medium","trial":2,"suite":"libero_spatial","effort":"medium","success":false,"end":"budget","steps":220,"budget":220,"duration":3706.1968,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","stats":{"duration":3706.1968,"steps":220.0,"tokens":9188.0,"turns":21.0,"calls":21.0,"model_s":3589.264,"tool_s":115.528,"first_wait_s":375.02,"stream_s":3214.244}},{"id":"libero_spatial-2-xhigh","trial":2,"suite":"libero_spatial","effort":"xhigh","success":true,"end":"done","steps":143,"budget":220,"duration":2760.9361,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","stats":{"duration":2760.9361,"steps":143.0,"tokens":5819.0,"turns":14.0,"calls":14.0,"model_s":2683.044,"tool_s":76.909,"first_wait_s":259.284,"stream_s":2423.76}},{"id":"libero_object-0-medium","trial":0,"suite":"libero_object","effort":"medium","success":false,"end":"budget","steps":280,"budget":280,"duration":3494.4199,"instruction":"pick up the alphabet soup and place it in the basket","stats":{"duration":3494.4199,"steps":280.0,"tokens":7558.0,"turns":22.0,"calls":22.0,"model_s":3392.71,"tool_s":100.303,"first_wait_s":578.527,"stream_s":2814.183}},{"id":"libero_object-0-xhigh","trial":0,"suite":"libero_object","effort":"xhigh","success":true,"end":"done","steps":134,"budget":280,"duration":3038.3565,"instruction":"pick up the alphabet soup and place it in the basket","stats":{"duration":3038.3565,"steps":134.0,"tokens":6825.0,"turns":12.0,"calls":12.0,"model_s":2984.788,"tool_s":52.697,"first_wait_s":230.904,"stream_s":2753.884}},{"id":"libero_object-1-medium","trial":1,"suite":"libero_object","effort":"medium","success":false,"end":"budget","steps":280,"budget":280,"duration":11815.5125,"instruction":"pick up the alphabet soup and place it in the basket","stats":{"duration":11815.5125,"steps":280.0,"tokens":23738.0,"turns":33.0,"calls":33.0,"model_s":11701.339,"tool_s":111.262,"first_wait_s":5859.259,"stream_s":5842.08}},{"id":"libero_object-1-xhigh","trial":1,"suite":"libero_object","effort":"xhigh","success":true,"end":"done","steps":145,"budget":280,"duration":3353.4964,"instruction":"pick up the alphabet soup and place it in the basket","stats":{"duration":3353.4964,"steps":145.0,"tokens":7715.0,"turns":12.0,"calls":12.0,"model_s":3295.882,"tool_s":56.819,"first_wait_s":324.488,"stream_s":2971.394}},{"id":"libero_object-2-medium","trial":2,"suite":"libero_object","effort":"medium","success":true,"end":"done","steps":160,"budget":280,"duration":5196.8272,"instruction":"pick up the alphabet soup and place it in the basket","stats":{"duration":5196.8272,"steps":160.0,"tokens":13945.0,"turns":21.0,"calls":21.0,"model_s":5126.993,"tool_s":68.181,"first_wait_s":893.467,"stream_s":4233.526}},{"id":"libero_object-2-xhigh","trial":2,"suite":"libero_object","effort":"xhigh","success":true,"end":"done","steps":154,"budget":280,"duration":3303.4269,"instruction":"pick up the alphabet soup and place it in the basket","stats":{"duration":3303.4269,"steps":154.0,"tokens":7377.0,"turns":14.0,"calls":14.0,"model_s":3240.478,"tool_s":61.461,"first_wait_s":336.031,"stream_s":2904.447}},{"id":"libero_goal-0-medium","trial":0,"suite":"libero_goal","effort":"medium","success":false,"end":"budget","steps":300,"budget":300,"duration":12588.4313,"instruction":"open the middle drawer of the cabinet","stats":{"duration":12588.4313,"steps":300.0,"tokens":37941.0,"turns":26.0,"calls":26.0,"model_s":12451.531,"tool_s":134.47,"first_wait_s":5043.665,"stream_s":7407.866}},{"id":"libero_goal-0-xhigh","trial":0,"suite":"libero_goal","effort":"xhigh","success":false,"end":"context","steps":58,"budget":300,"duration":11823.5522,"instruction":"open the middle drawer of the cabinet","stats":{"duration":11823.5522,"steps":58.0,"tokens":60167.0,"turns":8.0,"calls":7.0,"model_s":11796.052,"tool_s":26.659,"first_wait_s":910.946,"stream_s":10885.106}},{"id":"libero_goal-1-medium","trial":1,"suite":"libero_goal","effort":"medium","success":false,"end":"budget","steps":300,"budget":300,"duration":8515.0538,"instruction":"open the middle drawer of the cabinet","stats":{"duration":8515.0538,"steps":300.0,"tokens":22303.0,"turns":31.0,"calls":31.0,"model_s":8373.054,"tool_s":139.56,"first_wait_s":2773.281,"stream_s":5599.773}},{"id":"libero_goal-1-xhigh","trial":1,"suite":"libero_goal","effort":"xhigh","success":false,"end":"context","steps":61,"budget":300,"duration":12020.8124,"instruction":"open the middle drawer of the cabinet","stats":{"duration":12020.8124,"steps":61.0,"tokens":60164.0,"turns":8.0,"calls":7.0,"model_s":11991.726,"tool_s":28.322,"first_wait_s":1134.566,"stream_s":10857.16}},{"id":"libero_goal-2-medium","trial":2,"suite":"libero_goal","effort":"medium","success":false,"end":"context","steps":237,"budget":300,"duration":12097.2576,"instruction":"open the middle drawer of the cabinet","stats":{"duration":12097.2576,"steps":237.0,"tokens":51522.0,"turns":22.0,"calls":21.0,"model_s":11987.714,"tool_s":107.476,"first_wait_s":2758.814,"stream_s":9228.9}},{"id":"libero_goal-2-xhigh","trial":2,"suite":"libero_goal","effort":"xhigh","success":false,"end":"context","steps":57,"budget":300,"duration":11250.8141,"instruction":"open the middle drawer of the cabinet","stats":{"duration":11250.8141,"steps":57.0,"tokens":60783.0,"turns":7.0,"calls":6.0,"model_s":11223.777,"tool_s":26.401,"first_wait_s":382.382,"stream_s":10841.395}},{"id":"libero_10-0-medium","trial":0,"suite":"libero_10","effort":"medium","success":false,"end":"budget","steps":520,"budget":520,"duration":12296.1136,"instruction":"put both the alphabet soup and the tomato sauce in the basket","stats":{"duration":12296.1136,"steps":520.0,"tokens":28052.0,"turns":36.0,"calls":36.0,"model_s":12070.24,"tool_s":222.696,"first_wait_s":5783.572,"stream_s":6286.668}},{"id":"libero_10-0-xhigh","trial":0,"suite":"libero_10","effort":"xhigh","success":false,"end":"context","steps":154,"budget":520,"duration":13006.3021,"instruction":"put both the alphabet soup and the tomato sauce in the basket","stats":{"duration":13006.3021,"steps":154.0,"tokens":55220.0,"turns":16.0,"calls":15.0,"model_s":12940.615,"tool_s":63.858,"first_wait_s":3002.887,"stream_s":9937.728}},{"id":"libero_10-1-medium","trial":1,"suite":"libero_10","effort":"medium","success":false,"end":"budget","steps":520,"budget":520,"duration":12624.9039,"instruction":"put both the alphabet soup and the tomato sauce in the basket","stats":{"duration":12624.9039,"steps":520.0,"tokens":36903.0,"turns":34.0,"calls":34.0,"model_s":12342.758,"tool_s":278.714,"first_wait_s":4916.336,"stream_s":7426.422}},{"id":"libero_10-1-xhigh","trial":1,"suite":"libero_10","effort":"xhigh","success":true,"end":"done","steps":316,"budget":520,"duration":5464.2591,"instruction":"put both the alphabet soup and the tomato sauce in the basket","stats":{"duration":5464.2591,"steps":316.0,"tokens":13455.0,"turns":26.0,"calls":26.0,"model_s":5325.721,"tool_s":136.575,"first_wait_s":1247.708,"stream_s":4078.013}},{"id":"libero_10-2-medium","trial":2,"suite":"libero_10","effort":"medium","success":false,"end":"budget","steps":520,"budget":520,"duration":12197.7555,"instruction":"put both the alphabet soup and the tomato sauce in the basket","stats":{"duration":12197.7555,"steps":520.0,"tokens":19510.0,"turns":38.0,"calls":38.0,"model_s":11968.077,"tool_s":226.292,"first_wait_s":6872.662,"stream_s":5095.415}},{"id":"libero_10-2-xhigh","trial":2,"suite":"libero_10","effort":"xhigh","success":true,"end":"done","steps":304,"budget":520,"duration":9766.211,"instruction":"put both the alphabet soup and the tomato sauce in the basket","stats":{"duration":9766.211,"steps":304.0,"tokens":24729.0,"turns":23.0,"calls":23.0,"model_s":9631.843,"tool_s":132.25,"first_wait_s":3614.691,"stream_s":6017.152}}], movies=null;
-const $=id=>document.getElementById(id),video=$('video'),read=$('read');
-const suites={libero_spatial:'Spatial',libero_object:'Object',libero_goal:'Goal',libero_10:'Long'};
-const titles=['黑碗放上盘子','字母汤罐放入篮子','打开中间抽屉','两罐食品放入篮子'];
-const reason={running:'采集中',done:'成功',budget:'步数耗尽',parse:'解析失败',context:'上下文耗尽',timeout:'超时',reached:'到达目标',stopped:'提前停止'};
-let run,tab='live',current=0,filmURL,rawURL,lastKey='';
-const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'.'+Math.floor(10*t%10);
-const count=a=>a.filter(r=>r.success).length;
-const effects=['medium','xhigh'];
-const num=n=>n.toLocaleString('en-US');
-const badge=r=>'<span class="badge '+r.effort+'">'+r.effort+'</span>';
-const verdict=r=>r.end=='running'?'<b>采集中</b>':'<b class="'+(r.success?'medium':'fail')+'">'+(r.success?'✓ 成功':'× '+(reason[r.end]||r.end))+'</b>';
-const pretty=o=>escapeHTML(JSON.stringify(o,null,2));
-const pct=t=>100*t/run.duration+'%';
-function overview(){
- $('summary').innerHTML=effects.map(e=>{
- const a=runs.filter(d=>d.effort==e&&d.end!='running');
- return '<div class="row '+e+'"><b>'+e+'</b> <strong>'+count(a)+'/'+a.length+'</strong><small>成功</small></div>'
- }).join('')+'<small>'+runs.length+' 条轨迹 · 同列配对</small>';
- $('cards').innerHTML=Object.keys(suites).map((s,k)=>{
- const a=runs.filter(r=>r.suite==s);
- return '<div class="card '+(run.suite==s?'chosen':'')+'"><div class="line"><button class="pick" onclick="selectRun('+runs.indexOf(a[0])+')">'+suites[s]+'</button><small class="hide">'+titles[k]+'</small></div>'+effects.map(e=>{
- let b=a.filter(d=>d.effort==e);
- return '<div class="grid"><b class="'+e+'">'+e+'</b>'+[0,1,2].map(i=>{
- const r=b.find(d=>d.trial==i);
- return r?'<button title="'+e+' · trial '+i+'" class="cell '+(r.success||r.end=='running'?'':'fail ')+(r==run?'active':'')+'" onclick="selectRun('+runs.indexOf(r)+')">'+(i+1)+' '+(r.end=='running'?'…':r.success?'✓':'×')+'</button>':'<span>–</span>'
- }).join('')+'<span>'+count(b)+'/'+b.filter(r=>r.end!='running').length+'</span></div>'}).join('')+'</div>'}).join('');
-}
-let pending;
-async function selectRun(i){
- if(!runs[i])return;
- video.pause();pending?.abort();
- const request=pending=new AbortController();
- run=runs[i];current=0;lastKey='';$('search').value='';
- if(movies){
-   if(filmURL)URL.revokeObjectURL(filmURL);
-   if(rawURL)URL.revokeObjectURL(rawURL);
-   const arr=Uint8Array.from(atob(movies[i]),c=>c.charCodeAt(0));
-   filmURL=URL.createObjectURL(new Blob([arr],{type:'video/webm'}));
-   rawURL=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}));
- }
- $('title').innerHTML=suites[run.suite]+'　#'+(run.trial+1)+'　'+badge(run);
- $('result').innerHTML=verdict(run);$('switch').textContent='切换 '+(run.effort=='medium'?'xhigh':'medium');
- $('instruction').textContent=run.instruction;
- overview();history.replaceState(null,'','#'+run.id);
- $('switch').disabled=!runs.some(x=>x.suite===run.suite&&x.trial===run.trial&&x.effort!==run.effort);
- if(!movies){
-   if(filmURL)URL.revokeObjectURL(filmURL);
-   video.removeAttribute('src');video.load();
-   rawURL=run.id+'/trace.json';
-   $('film').removeAttribute('href');$('raw').removeAttribute('href');
-   $('layout').inert=true;
-   $('metrics').replaceChildren();$('round').replaceChildren();$('bars').replaceChildren();
-   $('frame').textContent='';$('time').textContent='';$('needle').style.left='0';
-   $('status').textContent='正在加载轨迹…';
-   read.innerHTML='<p class="muted" style="padding:24px 0">正在读取本次模型输出和工具记录…</p>';
-   try{
-     const get=async (url,format)=>{
-       const response=await fetch(url,{signal:request.signal});
-       if(!response.ok)throw Error(response.status);
-       return response[format]();
-     };
-     const [trace,clip]=await Promise.all([run.turns?run:get(rawURL,'json'),get(run.id+'/camera.webm','blob')]);
-     if(request.signal.aborted)return;
-     if(trace.id!==run.id||!trace.turns.length)throw Error('Invalid trace');
-     Object.assign(run,trace);
-     filmURL=URL.createObjectURL(clip);
-   }catch(err){
-     if(request.signal.aborted)return;
-     $('status').textContent='未能读取本条轨迹';
-     read.innerHTML='<p style="padding:18px 0">加载失败，点击上方的轨迹编号重试。</p>';
-     return
-   }
- }
- video.src=filmURL;video.playbackRate=1;
- $('film').href=filmURL;$('film').download=run.id+'.webm';$('raw').href=rawURL;$('raw').download=run.id+'.json';
- $('layout').inert=false;
- run.turns.forEach(t=>t.answerAt=t.stream.findIndex(x=>x[1].includes('</think>')));
- $('metrics').innerHTML=[['模型输出',num(run.stats.tokens)+' tok'],['工具调用',run.stats.calls+' 次'],['原生步数',run.steps+' / '+run.budget],['等待首字占比',Math.round(100*run.stats.first_wait_s/run.duration)+'%']].map(([k,v])=>'<div><small>'+k+'</small><strong class="num">'+v+'</strong></div>').join('');
- $('seek').max=run.duration;
- $('round').innerHTML=run.turns.map((t,i)=>'<option value="'+i+'">第 '+(i+1)+' 轮</option>').join('');
- $('bars').innerHTML=run.turns.map(t=>'<i style="left:'+pct(t.stream[0][0])+';width:'+pct(t.generated-t.stream[0][0])+'"></i>'+(t.action?'<i class="act" style="left:'+pct(t.execute)+';width:'+pct(t.stop-t.execute)+'"></i>':'')).join('');
- mode(tab);
-}
-function other(){selectRun(runs.findIndex(r=>r.suite==run.suite&&r.trial==run.trial&&r.effort!=run.effort))}
-function seek(t){video.currentTime=Math.max(0,Math.min(run.duration,t));if(tab=='live')lastKey='';tick()}
-function toggle(){if(video.paused){if(video.ended||video.currentTime>=run.duration)seek(0);video.play()}else video.pause()}
-function skip(d){const t=run.turns[current+d];seek(t?t.start:d>0?run.duration:0)}
-function actionNext(){const t=run.turns.find(t=>t.execute>video.currentTime+.01);jump(t?t.execute:run.duration)}
-function mode(v){tab=v;lastKey='';read.scrollTop=0;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==v));if(v=='live')$('search').value='';tick()}
-function jump(t){seek(t);if(tab!='live')mode('live')}
-function timeButton(t,label){return '<button class="jump" onclick="jump('+t+')">'+(label||fmt(t))+' ↗</button>'}
-function show(title,html){video.pause();$('modalTitle').textContent=title;$('content').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
-function observation(i){
- const t=run.turns[i];video.pause();
- show('第 '+(i+1)+' 轮 · 模型输入　'+fmt(t.start),'<div id="obs">'+[0,1].map(j=>'<img alt="'+(j?'腕部':'主视角')+'" src="'+run.id+'/obs'+i+'-'+j+'.png" onerror="fallback(this,'+t.start+','+j+')">').join('')+'</div><small id="imglabel">主视角 / 腕部　·　512 × 512 原始观测</small><pre>'+pretty(t.state)+'</pre><details><summary>输入提示词</summary><pre>'+escapeHTML(t.prompt)+'</pre></details>')
-}
-function fallback(img,t,j){
- img.onerror=null;const v=document.createElement('video');v.muted=true;v.src=filmURL;v.onloadedmetadata=()=>v.currentTime=t;
- v.onseeked=()=>{let c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(v,j*512,0,512,512,0,0,512,512);img.src=c.toDataURL();$('imglabel').textContent='主视角 / 腕部 · 来自视频的观测预览'}
-}
-function renderText(s){
- const q=$('search').value.trim();
- return q?escapeHTML(s).split(escapeHTML(q)).join('<mark>'+escapeHTML(q)+'</mark>'):escapeHTML(s)
-}
-function output(s,live){
- const idx=s.lastIndexOf('</think>');
- const thought=idx<0?s:s.slice(0,idx),answer=idx<0?'':s.slice(idx+8);
- return '<details open><summary>思考文本</summary><pre class="thought">'+renderText(thought)+'</pre></details>'+
- (idx>=0?'<pre class="code">'+renderText(answer)+'</pre>':'')+
- (!live?'<details><summary>完整原文 · 含特殊标记</summary><pre>'+renderText(s)+'</pre></details>':'')
-}
-function tool(t,finished,live){
- if(!t.action)return '';
-
- return '<div class="tool"><div class="line"><b>↳ MotionController.move</b>'+timeButton(t.execute)+'</div><pre>'+renderText(JSON.stringify(t.action))+'</pre>'+
- (finished?'<div class="line"><span>'+(reason[t.outcome]||t.outcome)+' · '+t.actions.length+' 步 · '+(t.stop-t.execute).toFixed(2)+' s</span>'+timeButton(t.stop,'结果画面')+'</div><details><summary>执行结果和原生动作</summary><pre>'+pretty({state:t.after,rewards:t.rewards,actions:t.actions})+'</pre></details>':'<b>正在执行动作…</b>')+'</div>'
-}
-function entry(t,i,at){
- const live=tab=='live',done=!live||at>=t.generated;
- const len=done?t.tokens.length:t.stream.reduce((n,x)=>n+(x[0]<=at?x[2]:0),0);
- const s=done?t.text:t.stream.filter(x=>x[0]<=at).map(x=>x[1]).join('');
- return '<section class="turn '+(i==current?'focus':'')+'" data-i="'+i+'"><div class="line"><div class="row"><b>第 '+(i+1)+' 轮</b>'+timeButton(t.start)+'<small>'+len+' tok</small></div><button onclick="observation('+i+')">观测 '+(i+1)+'</button></div>'+
- (tab=='tools'?'':(!s?'<div style="padding:24px 0"><p class="muted">等待模型返回首个 token，首段文字出现在 '+fmt(t.stream.find(x=>x[1])?.[0]??t.generated)+'</p><button style="margin-top:12px" onclick="jump('+(t.stream.find(x=>x[1])?.[0]??t.generated)+')">跳到首段输出 ↗</button></div>':output(s,live)))+
- ((!live||at>=t.execute)?tool(t,!live||at>=t.stop,live):'')+
- (done&&!t.action?'<p class="fail">'+escapeHTML(run.error||reason[run.end]||run.end)+'</p>':'')+'</section>'
-}
-function lastBefore(events,at){
- let lo=0,hi=events.length;
- while(lo<hi){const mid=(lo+hi)>>>1;if(events[mid][0]<=at)lo=mid+1;else hi=mid}
- return lo-1
-}
-function tick(){
- if(!run?.turns||$('layout').inert)return;
- const at=Math.min(video.currentTime,run.duration),ended=at>=run.duration-.001;
- current=Math.max(0,run.turns.findLastIndex(t=>t.start<=at+.0001));
- $('round').value=current;const t=run.turns[current],executing=at>=t.execute&&at<t.stop;
- const z=lastBefore(t.stream,at);
- const pausedStream=z>=0&&z+1<t.stream.length&&at-t.stream[z][0]>5;
- const status=ended?(run.end=='running'?'预览片段结束':'已结束'):executing?'工具执行中':at<t.start?'读取观测':at>=t.generated?'更新观测':z<0?'等待首个 token':pausedStream?'等待后续输出':z>=t.answerAt&&t.answerAt>=0?'生成回答':'模型思考中';
- $('status').textContent='第 '+(current+1)+' / '+run.turns.length+' 轮　·　'+status;
- $('status').className=executing?'action':'';
- $('frame').textContent='帧 '+Math.max(1,run.frames.findLastIndex(x=>x<=at)+1)+' / '+run.frames.length;
- $('time').textContent=fmt(at)+' / '+fmt(run.duration);
- $('seek').value=at;$('needle').style.left=pct(at);
- $('play').textContent=video.paused?'▶ 播放':'Ⅱ 暂停';
- const key=tab=='live'?[current,z,status].join('-'):tab+'|'+$('search').value;
- if(tab!='live'&&lastKey===key){
- const old=read.querySelector('.turn.focus'),next=read.querySelector('[data-i="'+current+'"]');
- if(old!==next){old?.classList.remove('focus');next?.classList.add('focus')}
- return
- }
- if(lastKey===key)return;
- const previous=lastKey;lastKey=key;
- if(tab=='live'){
-   const stick=executing||read.scrollHeight-read.scrollTop-read.clientHeight<65||!previous.startsWith(current+'-');
-   const oldScroll=read.scrollTop;
-
-   const folded=read.querySelector('.thought')?.parentNode.open===false&&previous.startsWith(current+'-');
-   read.innerHTML=entry(t,current,at);
-   if(pausedStream)read.insertAdjacentHTML('beforeend',timeButton(t.stream[z+1][0],'跳到后续输出'));
-   if(folded&&read.querySelector('.thought'))read.querySelector('.thought').parentNode.open=false;
-   read.scrollTop=stick?read.scrollHeight:oldScroll;
-   if(stick)requestAnimationFrame(()=>{if(lastKey===key)read.scrollTop=read.scrollHeight})
- }else{
-   const q=$('search').value.trim();
-   read.innerHTML=run.turns.map((x,i)=>(tab!='tools'||x.action)&&(!q||x.text.includes(q)||JSON.stringify(x.action||{}).includes(q))?entry(x,i,at):'').join('')||'<p style="padding:24px">没有匹配的输出</p>';
- }
-}
-function showStats(){
- const metrics=['tokens','calls','steps','duration','first_wait_s','stream_s','tool_s'];
- const heads=['生成 token','调用','步数','总耗时 s','首字等待 s','接收输出 s','工具 s'];
- function table(rows){return '<table><thead><tr>'+['轨迹','结果',...heads].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
- const avg=effects.map(e=>{
- let a=runs.filter(d=>d.effort==e);
- return '<tr><td>'+badge({effort:e})+' 均值</td><td>'+count(a)+' / '+a.length+'</td>'+metrics.map(k=>'<td>'+(a.reduce((s,d)=>s+d.stats[k],0)/a.length).toFixed(1)+'</td>').join('')+'</tr>'});
- const all=runs.map((d,i)=>'<tr><td><button onclick="$(\'modal\').close();selectRun('+i+')">'+suites[d.suite]+' #'+(d.trial+1)+' '+badge(d)+'</button></td><td>'+verdict(d)+'</td>'+metrics.map(k=>'<td>'+num(+d.stats[k].toFixed(1))+'</td>').join('')+'</tr>');
- const pairs=runs.filter(d=>d.effort=='medium').map(m=>[m,runs.find(x=>x.suite==m.suite&&x.trial==m.trial&&x.effort=='xhigh')]).filter(p=>p[1]);
- const wins=(m,x)=>pairs.filter(([a,b])=>a.success===m&&b.success===x).length;
- const summary='共 '+pairs.length+' 对　·　仅 xhigh 成功 '+wins(false,true)+'　·　仅 medium 成功 '+wins(true,false)+'　·　均成功 '+wins(true,true)+'　·　均未成功 '+wins(false,false);
- show('配对结果 · '+runs.length+' 条轨迹','<p style="margin-top:12px">'+summary+'</p><div style="overflow:auto">'+table(avg.concat(all))+'</div><p class="muted">均值含未成功轨迹。首字等待为每轮请求至首个 token 的时间之和。接收输出含流式停顿。总耗时还包括准备输入及保存观测等开销。</p>')
-}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>mode(b.dataset.tab));
-$('seek').oninput=e=>seek(+e.target.value);
-$('search').oninput=()=>mode('all');
-document.addEventListener('keydown',e=>{
- if(!run?.turns||document.querySelector('dialog[open]')||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;
- if(e.code=='Space'){e.preventDefault();toggle()}
- if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();seek(video.currentTime+(e.key=='ArrowRight'?5:-5))}
-});
-for(const ev of ['loadedmetadata','pause','play','ended','seeked','timeupdate'])video.addEventListener(ev,tick);
-video.addEventListener('error',()=>{$('status').textContent='请用支持 WebM 的浏览器打开'});
-selectRun(Math.max(0,runs.findIndex(d=>d.id==location.hash.slice(1))));
-function clock(){if(!video.paused)tick();requestAnimationFrame(clock)}clock();
-</script></body></html>
+</div>
+<dialog id="stats"><div class="row"><h2>数据概览</h2><button data-icon="close" aria-label="关闭" id="dismiss"></button></div><div id="summary"></div><a href="success.csv" download data-icon="download">下载成功轨迹清单 CSV</a></dialog>
+</body>
+</html>
