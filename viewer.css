@@ -49,12 +49,18 @@ main{min-width:0;width:100%;max-width:1630px;margin:0 auto;padding:22px var(--pa
 #share{padding:4px 0 4px 8px}
 #instruction{font-size:14px}
 .switcher{margin:22px 0 16px;gap:14px;font-size:13px}
-#trials button{border:1px solid var(--line);background:white;min-width:38px;padding:6px 10px}
+.switcher>b,.picker,.arrows{flex-shrink:0}
+#trials{min-width:0;flex:1;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ccd8dc transparent;padding:3px}
+#trials button{flex:0 0 var(--trial-width,38px);border:1px solid var(--line);background:white;min-width:38px;padding:6px 10px}
 #trials .on{background:var(--green);border-color:var(--green)}
 #trials button:not(.on):hover{border-color:var(--green)}
 .arrows{border-radius:8px;gap:0}
 .arrows button{padding:8px}
-#position{text-align:center;min-width:65px}
+#position{text-align:center;min-width:82px}
+.picker{position:relative;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--green);font-weight:600;white-space:nowrap}
+.picker:focus-within,.picker:hover{border-color:var(--green)}
+.picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+@media(max-width:640px){.picker{padding:5px;font-size:12px}}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,23vw,380px);gap:18px;align-items:stretch}
 .screen{min-width:0}
 #player{background:#14242a;color:white;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px #14242a0e}

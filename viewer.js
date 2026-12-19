@@ -79,6 +79,18 @@ function skip(offset){
  const arr=pool(),r=arr[arr.indexOf(run)+offset];if(r)choose(r.id);
 }
 $('next').onclick=()=>skip(1);$('prev').onclick=()=>skip(-1);
+function fitTrials(){
+ const strip=$('trials'),active=strip.querySelector('.on');
+ if(!active||!strip.clientWidth)return;
+ const gap=parseFloat(getComputedStyle(strip).columnGap);
+ const width=strip.clientWidth-6+gap;
+ const visible=Math.max(1,Math.floor(width/((gap===4?28:38)+gap)));
+ const step=width/visible;
+ strip.style.setProperty('--trial-width',(step-gap)+'px');
+ strip.scrollLeft=step*Math.max(0,[...strip.children].indexOf(active)-Math.floor(visible/2));
+}
+new ResizeObserver(fitTrials).observe($('trials'));
+$('pickTrial').onchange=e=>choose(e.target.value);
 $('trials').onclick=e=>{if(e.target.dataset.id)choose(e.target.dataset.id)};
 function route(){
  const [id,n,mode,at]=location.hash.slice(1).split('/');
@@ -99,7 +111,12 @@ async function choose(id,n=0,mode=tab,at){
  $('taskID').textContent=suites[run.suite]+'  /  任务 '+pad(run.task);
  $('title').textContent=title(run);$('instruction').textContent=run.instruction;
  document.title=title(run)+' · PEAR 回放';
- $('trials').innerHTML=group.map(r=>`<button title="初始状态 ${r.trial}" data-id="${r.id}" class="${r===run?'on':''}">${pad(r.trial)}</button>`).join('');
+ const fastest=group.reduce((a,b)=>a.duration<=b.duration?a:b);
+ $('allTrials').textContent='全部 '+group.length;
+ $('pickTrial').replaceChildren(...group.map(r=>new Option(
+  '初态 '+pad(r.trial)+' · '+time(r.duration)+' · '+r.steps+' 步'+(r===fastest&&group.length>1?' · 最快':''),r.id,false,r===run)));
+ $('trials').innerHTML=group.map(r=>`<button title="初始状态 ${r.trial} · ${time(r.duration)} · ${r.steps} 步" data-id="${r.id}" class="${r===run?'on':''}">${pad(r.trial)}</button>`).join('');
+ fitTrials();
  $('facts').innerHTML=[['控制步数',run.steps],['动作轮次',run.turns],['输出 tokens',run.tokens.toLocaleString('en-US')],['采集耗时',time(run.duration)]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  if(!same)renderLibrary(true);else position();
  history.replaceState(null,'','#'+run.id+(n?'/'+n:''));
@@ -111,10 +128,10 @@ async function choose(id,n=0,mode=tab,at){
    if(!res.ok)throw Error();
    return res[type]();
   };
-  const [bundle,clip]=await Promise.all([get(key(run)+'.json','json'),get(run.id+'.webm','blob')]);
+  const [record,clip]=await Promise.all([get(run.id+'.json','json'),get(run.id+'.webm','blob')]);
   if(g!==generation)return;
   movie=URL.createObjectURL(clip);video.src=movie;video.playbackRate=+fastSpeed;
-  turns=bundle[run.id];
+  turns=record;
   setTimeline(false);
   $('sequence').innerHTML=turns.map((t,i)=>{
    const [verb,detail]=describe(t);
@@ -236,9 +253,9 @@ async function enterLive(index,play,at){
  liveFrame=shownRound=shownCount=-1;
  try{
   if(!timing){
-   const res=await fetch('media/'+run.id+'.timing.json',{signal:request.signal});
+   const res=await fetch('media/'+run.id+'.timing.bin',{signal:request.signal});
    if(!res.ok)throw Error();
-   const data=await res.json();
+   const data=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json();
    if(seq!==liveRequest||!isLive())return;
    timing=data;
   }
@@ -391,7 +408,7 @@ document.onkeydown=e=>{
  if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();$('play').click()}
 };
 async function init(){
- const res=await fetch('catalog.json');
+ const res=await fetch('catalog.json?v=filtered2');
  runs=await res.json();
  const rows=[],missing=[];
  for(const [s,name] of Object.entries(suites)){
@@ -405,7 +422,7 @@ async function init(){
  }
  runs=groups.flat();
  $('totals').innerHTML=`<b>${runs.length}</b> 条成功轨迹　·　覆盖 <b>${groups.length} / 40</b> 个任务`;
- $('summary').innerHTML=`<p>Qwen3.8-27B-PEAR-LIBERO_only · xhigh</p><table><thead><tr><th>套件</th><th>覆盖任务</th><th>成功轨迹</th></tr></thead><tbody>${rows.join('')}</tbody><tfoot><tr><th>合计</th><th>${groups.length} / 40</th><th>${runs.length}</th></tr></tfoot></table><p>本批只展示通过校验的成功轨迹。初始状态编号对应 LIBERO 的 trial ID，采集耗时包括推理和等待。</p><b>尚无成功轨迹</b><p>${missing.join('、')}</p>`;
+ $('summary').innerHTML=`<p>Qwen3.8-27B-PEAR-LIBERO_only · xhigh</p><table><thead><tr><th>套件</th><th>覆盖任务</th><th>成功轨迹</th></tr></thead><tbody>${rows.join('')}</tbody><tfoot><tr><th>合计</th><th>${groups.length} / 40</th><th>${runs.length}</th></tr></tfoot></table><p>两批合计 1,085 条成功轨迹，每个任务的同一初始状态只保留一条。选择「全部」可查看当前任务的所有初态和耗时。耗时包括推理和等待。</p><b>尚无成功轨迹</b><p>${missing.join('、')}</p>`;
  route();
 }
 init().catch(()=>error('无法读取轨迹清单，请通过 HTTP 打开站点并刷新。'));

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PEAR · LIBERO 轨迹回放</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="viewer.css?v=stream1">
-<script defer src="viewer.js?v=stream1"></script>
+<link rel="stylesheet" href="viewer.css?v=filtered2">
+<script defer src="viewer.js?v=filtered2"></script>
 </head>
 <body>
 <header>
@@ -31,7 +31,8 @@
   <div class="row meta"><span id="taskID"></span><span class="success" data-icon="check">成功</span><div class="grow"></div><button id="share" data-icon="share">复制链接</button></div>
   <h1 id="title">正在载入轨迹…</h1>
   <p id="instruction" lang="en"></p>
-  <div class="row switcher"><b>初始状态</b><div id="trials"></div><div class="grow"></div><div class="arrows"><button id="prev" data-icon="left" title="上一条轨迹" aria-label="上一条轨迹"></button><span id="position"></span><button id="next" data-icon="right" title="下一条轨迹" aria-label="下一条轨迹"></button></div></div>
+  <div class="row switcher"><b>初始状态</b><div id="trials" aria-label="初始状态编号"></div>
+    <label class="picker"><span id="allTrials"></span> ▾<select id="pickTrial" aria-label="查看此任务的所有初始状态及采集耗时"></select></label><div class="arrows"><button id="prev" data-icon="left" title="上一条轨迹" aria-label="上一条轨迹"></button><span id="position"></span><button id="next" data-icon="right" title="下一条轨迹" aria-label="下一条轨迹"></button></div></div>
   <div class="workspace">
     <div class="screen">
       <section id="player">
@@ -75,6 +76,6 @@
   </div>
 </main>
 </div>
-<dialog id="stats"><div class="row"><h2>数据概览</h2><button data-icon="close" aria-label="关闭" id="dismiss"></button></div><div id="summary"></div><a href="success.csv" download data-icon="download">下载成功轨迹清单 CSV</a></dialog>
+<dialog id="stats"><div class="row"><h2>数据概览</h2><button data-icon="close" aria-label="关闭" id="dismiss"></button></div><div id="summary"></div><a href="success.csv?v=filtered2" download data-icon="download">下载成功轨迹清单 CSV</a></dialog>
 </body>
 </html>
